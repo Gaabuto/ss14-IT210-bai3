@@ -1,0 +1,28 @@
+productId
+userId
+quantity
+
+Output:
+
+Thành công
+ Thất bại:
+
+ý tưởng để ngăn chặn việc bán lố:
+@Version : nó sẽ như 1 cái try catch, kiểm tra data nếu conflict sẽ ném lỗi ra
+
+Flowchart
+ Begin Transaction
+    ↓
+ Lock / Read Product
+    ↓
+ Check stock
+    ↓
+ [stock đủ?]
+    ↓ yes                ↓ no
+ Trừ stock              Rollback
+ Tạo Order              Return "Hết hàng"
+    ↓
+ Commit
+    ↓
+ Return success
+
